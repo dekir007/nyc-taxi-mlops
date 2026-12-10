@@ -47,3 +47,18 @@ stages:
     outs:
       - data/processed/train.parquet
       - data/processed/test.parquet
+
+  train:
+    cmd: .\.venv\Scripts\python.exe -m src.models.train --params params.yaml
+    deps:
+      - src/models/train.py
+      - src/utils/config.py
+      - data/processed/train.parquet
+      - data/processed/test.parquet
+    params:
+      - train
+    outs:
+      - models/baseline_model.joblib
+    metrics:
+      - reports/train_metrics.json:
+          cache: false

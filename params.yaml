@@ -54,3 +54,26 @@ features:
   target_column: is_long_trip
   test_size: 0.2
   random_state: 42
+
+train:
+  train_path: data/processed/train.parquet
+  test_path: data/processed/test.parquet
+  target_column: is_long_trip
+  model_output_path: models/baseline_model.joblib
+  metrics_output_path: reports/train_metrics.json
+  plots_dir: lr4/figures
+  mlflow_tracking_uri: sqlite:///mlflow.db
+  experiment_name: nyc_taxi_long_trip_baseline
+  random_state: 42
+  models:
+    dummy:
+      strategy: most_frequent
+    logreg:
+      C: 1.0
+      max_iter: 300
+      class_weight: balanced
+    hgb:
+      max_iter: 150
+      learning_rate: 0.1
+      max_depth: 6
+      class_weight: balanced

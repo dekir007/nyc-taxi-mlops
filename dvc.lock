@@ -191,3 +191,55 @@ stages:
       hash: md5
       md5: b89723d2a283f78b2802973e401a335f
       size: 11673270
+  train:
+    cmd: .\.venv\Scripts\python.exe -m src.models.train --params params.yaml
+    deps:
+    - path: data/processed/test.parquet
+      hash: md5
+      md5: 01d24c7ad16bdaec34045824be655935
+      size: 3411479
+    - path: data/processed/train.parquet
+      hash: md5
+      md5: b89723d2a283f78b2802973e401a335f
+      size: 11673270
+    - path: src/models/train.py
+      hash: md5
+      md5: dd91a6f6319fb2451bbeb9b9314aaccb
+      size: 11074
+    - path: src/utils/config.py
+      hash: md5
+      md5: f29e64be4b02e8f4d4774602c2f8358b
+      size: 984
+    params:
+      params.yaml:
+        train:
+          train_path: data/processed/train.parquet
+          test_path: data/processed/test.parquet
+          target_column: is_long_trip
+          model_output_path: models/baseline_model.joblib
+          metrics_output_path: reports/train_metrics.json
+          plots_dir: lr4/figures
+          mlflow_tracking_uri: sqlite:///mlflow.db
+          experiment_name: nyc_taxi_long_trip_baseline
+          random_state: 42
+          models:
+            dummy:
+              strategy: most_frequent
+            logreg:
+              C: 1.0
+              max_iter: 300
+              class_weight: balanced
+            hgb:
+              max_iter: 150
+              learning_rate: 0.1
+              max_depth: 6
+              class_weight: balanced
+    outs:
+    - path: models/baseline_model.joblib
+      hash: md5
+      md5: bf06b927c87d7ab00a136e3ebf572f94
+      size: 557192
+    - path: reports/train_metrics.json
+      hash: md5
+      md5: c396015670d7a2fd81622cdfd34bb08a
+      size: 1143

@@ -1,0 +1,46 @@
+{
+  "experiment_name": "nyc_taxi_long_trip_baseline",
+  "mlflow_tracking_uri": "sqlite:///mlflow.db",
+  "best_model": "hgb",
+  "best_roc_auc": 0.9696,
+  "train_rows": 776775,
+  "test_rows": 194194,
+  "models": [
+    {
+      "model": "dummy",
+      "mlflow_run_id": "befdf92d47784e21ad14fba61e77cf21",
+      "roc_auc": 0.5,
+      "pr_auc": 0.0462,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "accuracy": 0.9538,
+      "rmse_prob": 0.2149,
+      "train_time_sec": 0.09
+    },
+    {
+      "model": "logreg",
+      "mlflow_run_id": "480113c6174b4d5e9358541508114d43",
+      "roc_auc": 0.9461,
+      "pr_auc": 0.5641,
+      "f1": 0.4902,
+      "precision": 0.3429,
+      "recall": 0.8595,
+      "accuracy": 0.9174,
+      "rmse_prob": 0.2666,
+      "train_time_sec": 1.02
+    },
+    {
+      "model": "hgb",
+      "mlflow_run_id": "395ad0360ec6476f9c633773dbaf1f8e",
+      "roc_auc": 0.9696,
+      "pr_auc": 0.7907,
+      "f1": 0.5123,
+      "precision": 0.3573,
+      "recall": 0.9053,
+      "accuracy": 0.9204,
+      "rmse_prob": 0.2413,
+      "train_time_sec": 10.94
+    }
+  ]
+}
