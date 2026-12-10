@@ -11,6 +11,7 @@ __pycache__/
 
 # Legacy folder
 lr1 old/
+word reports/
 
 # Heavy data files (managed by DVC)
 *.csv
