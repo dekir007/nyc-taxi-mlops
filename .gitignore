@@ -16,6 +16,7 @@ word reports/
 # Heavy data files (managed by DVC)
 *.csv
 *.parquet
+*.zip
 
 # DVC local remote storage
 dvc_storage/
