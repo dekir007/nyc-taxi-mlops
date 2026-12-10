@@ -1,0 +1,49 @@
+stages:
+  ingest:
+    cmd: .\.venv\Scripts\python.exe -m src.data.ingest --params params.yaml
+    deps:
+      - src/data/ingest.py
+      - src/utils/config.py
+      - data/raw/yellow_tripdata_2016-01.csv
+    params:
+      - ingest.raw_path
+      - ingest.output_path
+      - ingest.sample_size
+    outs:
+      - data/interim/sample.parquet
+
+  clean:
+    cmd: .\.venv\Scripts\python.exe -m src.data.clean --params params.yaml
+    deps:
+      - src/data/clean.py
+      - src/utils/config.py
+      - data/interim/sample.parquet
+    params:
+      - cleaning
+    outs:
+      - data/interim/cleaned.parquet
+
+  validate:
+    cmd: .\.venv\Scripts\python.exe -m src.data.validate --params params.yaml
+    deps:
+      - src/data/validate.py
+      - src/utils/config.py
+      - data/interim/cleaned.parquet
+    params:
+      - cleaning
+      - validation
+    metrics:
+      - reports/validation_clean.json:
+          cache: false
+
+  featurize:
+    cmd: .\.venv\Scripts\python.exe -m src.features.build_features --params params.yaml
+    deps:
+      - src/features/build_features.py
+      - src/utils/config.py
+      - data/interim/cleaned.parquet
+    params:
+      - features
+    outs:
+      - data/processed/train.parquet
+      - data/processed/test.parquet

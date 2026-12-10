@@ -1,0 +1,26 @@
+# Python & environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Legacy folder
+lr1 old/
+
+# Heavy data files (managed by DVC)
+*.csv
+*.parquet
+
+# DVC local remote storage
+dvc_storage/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

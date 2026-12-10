@@ -1,0 +1,56 @@
+ingest:
+  raw_path: data/raw/yellow_tripdata_2016-01.csv
+  output_path: data/interim/sample.parquet
+  sample_size: 1000000
+
+cleaning:
+  input_path: data/interim/sample.parquet
+  output_path: data/interim/cleaned.parquet
+  passenger_count_min: 1
+  passenger_count_max: 6
+  trip_distance_min: 0.05
+  trip_distance_max: 60.0
+  fare_amount_min: 2.50
+  fare_amount_max: 250.0
+  pickup_lon_min: -74.25
+  pickup_lon_max: -73.70
+  pickup_lat_min: 40.50
+  pickup_lat_max: 41.00
+  dropoff_lon_min: -74.25
+  dropoff_lon_max: -73.70
+  dropoff_lat_min: 40.50
+  dropoff_lat_max: 41.00
+  duration_min_low: 1.0
+  duration_min_high: 180.0
+  speed_kmh_min: 0.5
+  speed_kmh_max: 110.0
+  valid_vendor_ids: [1, 2]
+  valid_payment_types: [1, 2, 3, 4, 5, 6]
+
+validation:
+  input_path: data/interim/cleaned.parquet
+  report_path: reports/validation_clean.json
+
+features:
+  input_path: data/interim/cleaned.parquet
+  train_output_path: data/processed/train.parquet
+  test_output_path: data/processed/test.parquet
+  long_trip_threshold_min: 30.0
+  rush_hours_morning: [7, 8, 9]
+  rush_hours_evening: [16, 17, 18, 19]
+  feature_columns:
+    - VendorID
+    - passenger_count
+    - RatecodeID
+    - pickup_longitude
+    - pickup_latitude
+    - dropoff_longitude
+    - dropoff_latitude
+    - haversine_dist
+    - pickup_hour
+    - pickup_dayofweek
+    - is_weekend
+    - is_rush_hour
+  target_column: is_long_trip
+  test_size: 0.2
+  random_state: 42

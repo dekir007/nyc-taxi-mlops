@@ -1,0 +1,9 @@
+[project]
+name = "nyc-taxi-mlops"
+version = "0.1.0"
+description = "NYC Yellow Taxi long-trip classification MLOps pipeline"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

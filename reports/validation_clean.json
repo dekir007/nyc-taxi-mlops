@@ -1,0 +1,121 @@
+{
+  "success": true,
+  "rows_checked": 970969,
+  "total_expectations": 16,
+  "passed_expectations": 16,
+  "failed_expectations": 0,
+  "results": [
+    {
+      "column": "tpep_pickup_datetime",
+      "expectation": "expect_column_values_to_not_be_null",
+      "success": true,
+      "unexpected_count": 0,
+      "unexpected_percent": 0.0
+    },
+    {
+      "column": "tpep_dropoff_datetime",
+      "expectation": "expect_column_values_to_not_be_null",
+      "success": true,
+      "unexpected_count": 0,
+      "unexpected_percent": 0.0
+    },
+    {
+      "column": "passenger_count",
+      "expectation": "expect_column_values_to_not_be_null",
+      "success": true,
+      "unexpected_count": 0,
+      "unexpected_percent": 0.0
+    },
+    {
+      "column": "passenger_count",
+      "expectation": "expect_column_values_to_be_between",
+      "success": true,
+      "unexpected_count": 0,
+      "unexpected_percent": 0.0
+    },
+    {
+      "column": "trip_distance",
+      "expectation": "expect_column_values_to_not_be_null",
+      "success": true,
+      "unexpected_count": 0,
+      "unexpected_percent": 0.0
+    },
+    {
+      "column": "trip_distance",
+      "expectation": "expect_column_values_to_be_between",
+      "success": true,
+      "unexpected_count": 0,
+      "unexpected_percent": 0.0
+    },
+    {
+      "column": "fare_amount",
+      "expectation": "expect_column_values_to_not_be_null",
+      "success": true,
+      "unexpected_count": 0,
+      "unexpected_percent": 0.0
+    },
+    {
+      "column": "fare_amount",
+      "expectation": "expect_column_values_to_be_between",
+      "success": true,
+      "unexpected_count": 0,
+      "unexpected_percent": 0.0
+    },
+    {
+      "column": "pickup_longitude",
+      "expectation": "expect_column_values_to_be_between",
+      "success": true,
+      "unexpected_count": 0,
+      "unexpected_percent": 0.0
+    },
+    {
+      "column": "pickup_latitude",
+      "expectation": "expect_column_values_to_be_between",
+      "success": true,
+      "unexpected_count": 0,
+      "unexpected_percent": 0.0
+    },
+    {
+      "column": "dropoff_longitude",
+      "expectation": "expect_column_values_to_be_between",
+      "success": true,
+      "unexpected_count": 0,
+      "unexpected_percent": 0.0
+    },
+    {
+      "column": "dropoff_latitude",
+      "expectation": "expect_column_values_to_be_between",
+      "success": true,
+      "unexpected_count": 0,
+      "unexpected_percent": 0.0
+    },
+    {
+      "column": "duration_min",
+      "expectation": "expect_column_values_to_be_between",
+      "success": true,
+      "unexpected_count": 0,
+      "unexpected_percent": 0.0
+    },
+    {
+      "column": "speed_kmh",
+      "expectation": "expect_column_values_to_be_between",
+      "success": true,
+      "unexpected_count": 0,
+      "unexpected_percent": 0.0
+    },
+    {
+      "column": "payment_type",
+      "expectation": "expect_column_values_to_be_in_set",
+      "success": true,
+      "unexpected_count": 0,
+      "unexpected_percent": 0.0
+    },
+    {
+      "column": "VendorID",
+      "expectation": "expect_column_values_to_be_in_set",
+      "success": true,
+      "unexpected_count": 0,
+      "unexpected_percent": 0.0
+    }
+  ]
+}

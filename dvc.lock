@@ -1,0 +1,193 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: .\.venv\Scripts\python.exe -m src.data.ingest --params params.yaml
+    deps:
+    - path: data/raw/yellow_tripdata_2016-01.csv
+      hash: md5
+      md5: dbbfeaf3e090c885588085f0f40acc38
+      size: 1708674492
+    - path: src/data/ingest.py
+      hash: md5
+      md5: 1823de392cdd947e9dcdeaea96ca89d0
+      size: 2375
+    - path: src/utils/config.py
+      hash: md5
+      md5: f29e64be4b02e8f4d4774602c2f8358b
+      size: 984
+    params:
+      params.yaml:
+        ingest.output_path: data/interim/sample.parquet
+        ingest.raw_path: data/raw/yellow_tripdata_2016-01.csv
+        ingest.sample_size: 1000000
+    outs:
+    - path: data/interim/sample.parquet
+      hash: md5
+      md5: f4c1a3bfd83abb6081baa8b7b6d71cb5
+      size: 21640849
+  clean:
+    cmd: .\.venv\Scripts\python.exe -m src.data.clean --params params.yaml
+    deps:
+    - path: data/interim/sample.parquet
+      hash: md5
+      md5: f4c1a3bfd83abb6081baa8b7b6d71cb5
+      size: 21640849
+    - path: src/data/clean.py
+      hash: md5
+      md5: c3b5470edcf263b09ff129e542d96931
+      size: 3411
+    - path: src/utils/config.py
+      hash: md5
+      md5: f29e64be4b02e8f4d4774602c2f8358b
+      size: 984
+    params:
+      params.yaml:
+        cleaning:
+          input_path: data/interim/sample.parquet
+          output_path: data/interim/cleaned.parquet
+          passenger_count_min: 1
+          passenger_count_max: 6
+          trip_distance_min: 0.05
+          trip_distance_max: 60.0
+          fare_amount_min: 2.5
+          fare_amount_max: 250.0
+          pickup_lon_min: -74.25
+          pickup_lon_max: -73.7
+          pickup_lat_min: 40.5
+          pickup_lat_max: 41.0
+          dropoff_lon_min: -74.25
+          dropoff_lon_max: -73.7
+          dropoff_lat_min: 40.5
+          dropoff_lat_max: 41.0
+          duration_min_low: 1.0
+          duration_min_high: 180.0
+          speed_kmh_min: 0.5
+          speed_kmh_max: 110.0
+          valid_vendor_ids:
+          - 1
+          - 2
+          valid_payment_types:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+    outs:
+    - path: data/interim/cleaned.parquet
+      hash: md5
+      md5: 460a4f9f8c1f6c01fc23315fbe4848d4
+      size: 25591941
+  validate:
+    cmd: .\.venv\Scripts\python.exe -m src.data.validate --params params.yaml
+    deps:
+    - path: data/interim/cleaned.parquet
+      hash: md5
+      md5: 460a4f9f8c1f6c01fc23315fbe4848d4
+      size: 25591941
+    - path: src/data/validate.py
+      hash: md5
+      md5: 4a81d316543e8b86de07d020ed8d51a9
+      size: 4792
+    - path: src/utils/config.py
+      hash: md5
+      md5: f29e64be4b02e8f4d4774602c2f8358b
+      size: 984
+    params:
+      params.yaml:
+        cleaning:
+          input_path: data/interim/sample.parquet
+          output_path: data/interim/cleaned.parquet
+          passenger_count_min: 1
+          passenger_count_max: 6
+          trip_distance_min: 0.05
+          trip_distance_max: 60.0
+          fare_amount_min: 2.5
+          fare_amount_max: 250.0
+          pickup_lon_min: -74.25
+          pickup_lon_max: -73.7
+          pickup_lat_min: 40.5
+          pickup_lat_max: 41.0
+          dropoff_lon_min: -74.25
+          dropoff_lon_max: -73.7
+          dropoff_lat_min: 40.5
+          dropoff_lat_max: 41.0
+          duration_min_low: 1.0
+          duration_min_high: 180.0
+          speed_kmh_min: 0.5
+          speed_kmh_max: 110.0
+          valid_vendor_ids:
+          - 1
+          - 2
+          valid_payment_types:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+        validation:
+          input_path: data/interim/cleaned.parquet
+          report_path: reports/validation_clean.json
+    outs:
+    - path: reports/validation_clean.json
+      hash: md5
+      md5: 50298b2c64d913f394f30739aa7ce9e2
+      size: 3314
+  featurize:
+    cmd: .\.venv\Scripts\python.exe -m src.features.build_features --params 
+      params.yaml
+    deps:
+    - path: data/interim/cleaned.parquet
+      hash: md5
+      md5: 460a4f9f8c1f6c01fc23315fbe4848d4
+      size: 25591941
+    - path: src/features/build_features.py
+      hash: md5
+      md5: b22dda3c09715292456d4d5797195742
+      size: 3395
+    - path: src/utils/config.py
+      hash: md5
+      md5: f29e64be4b02e8f4d4774602c2f8358b
+      size: 984
+    params:
+      params.yaml:
+        features:
+          input_path: data/interim/cleaned.parquet
+          train_output_path: data/processed/train.parquet
+          test_output_path: data/processed/test.parquet
+          long_trip_threshold_min: 30.0
+          rush_hours_morning:
+          - 7
+          - 8
+          - 9
+          rush_hours_evening:
+          - 16
+          - 17
+          - 18
+          - 19
+          feature_columns:
+          - VendorID
+          - passenger_count
+          - RatecodeID
+          - pickup_longitude
+          - pickup_latitude
+          - dropoff_longitude
+          - dropoff_latitude
+          - haversine_dist
+          - pickup_hour
+          - pickup_dayofweek
+          - is_weekend
+          - is_rush_hour
+          target_column: is_long_trip
+          test_size: 0.2
+          random_state: 42
+    outs:
+    - path: data/processed/test.parquet
+      hash: md5
+      md5: 01d24c7ad16bdaec34045824be655935
+      size: 3411479
+    - path: data/processed/train.parquet
+      hash: md5
+      md5: b89723d2a283f78b2802973e401a335f
+      size: 11673270
