@@ -1,8 +1,8 @@
 """Data ingestion stage: load raw NYC Taxi CSV with memory downcasting and save as Parquet."""
 
 import argparse
-from pathlib import Path
 import time
+from pathlib import Path
 
 import pandas as pd
 
